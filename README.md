@@ -8,10 +8,10 @@
 offline in a desktop browser from static files. Locked in after the last post,
 you open three locks in a single frame before sunrise:
 
-1. **Dial drawer** — three undelivered letters are postmarked **3 · 1 · 7**
-   (wax seals ☾ ✦ ♪ match the dials). Inside: a brass crank and the keeper's note.
-2. **Keypad safe** — wind the stopped wall clock with the crank; its hands
-   settle at **4:25**. The safe, engraved `__:__`, takes `0425`. Inside: the door key.
+1. **Dial drawer** — three undelivered letters carry the clue; their wax
+   seals ☾ ✦ ♪ match the dials. Inside: a brass crank and the keeper's note.
+2. **Keypad safe** — wind the stopped wall clock with the crank and read
+   what it tells you; the safe is engraved `__:__`. Inside: the door key.
 3. **Door padlock** — the key turns, sunrise spills in, the cat approves.
 
 Every clue is hidden in plain sight. Click to examine and use, number keys
