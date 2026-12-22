@@ -257,7 +257,14 @@ function frame(t) {
   ease('safe', state.safeOpen ? 1 : 0, 0.06);
   ease('door', state.doorOpen ? 1 : 0, 0.035);
   ease('clock', state.clockWound ? 1 : 0, 0.045);
-  drawRoom(ctx, state, t);
+  if (state.zoom) { // screenshot close-up: magnify the room around a lock
+    const { cx, cy, scale: zs } = state.zoom;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, 640); ctx.clip();
+    ctx.translate(W / 2, 320); ctx.scale(zs, zs); ctx.translate(-cx, -cy);
+    drawRoom(ctx, state, t);
+    ctx.restore();
+  } else drawRoom(ctx, state, t);
   drawHud(t);
   requestAnimationFrame(frame);
 }

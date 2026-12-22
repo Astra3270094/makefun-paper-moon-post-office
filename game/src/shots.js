@@ -11,14 +11,15 @@ export function applyShot(state, name) {
     state.startedAt = performance.now() - 754000; // timer reads 12:34
   };
   if (name === 'drawer') {
-    set({ dials: [...DIAL_CODE], drawerOpen: true, hasCrank: true, hasNote: true, selected: 'crank' },
+    // close-up: dials mid-turn, drawer just sprung — no code in the caption
+    set({ dials: [...DIAL_CODE], drawerOpen: true, hasCrank: true, hasNote: true, selected: 'crank', zoom: { cx: 245, cy: 470, scale: 2.1 } },
       { drawer: 1 },
-      'The dials click: 3 · 1 · 7. Inside — a brass crank and the keeper\'s note.',
+      'The stamp drawer springs open — a brass crank and the keeper\'s note.',
       'OBJECTIVE · Wind the stopped clock (Lock 2)');
   } else if (name === 'safe') {
-    set({ dials: [...DIAL_CODE], drawerOpen: true, hasCrank: true, hasNote: true, clockWound: true, keypad: '0425', safeOpen: true, hasKey: true, selected: 'key' },
+    set({ dials: [...DIAL_CODE], drawerOpen: true, hasCrank: true, hasNote: true, clockWound: true, keypad: '0425', safeOpen: true, hasKey: true, selected: 'key', zoom: { cx: 890, cy: 470, scale: 2.0 } },
       { drawer: 1, clock: 1, safe: 1 },
-      '0-4-2-5. The safe swings open — the door key, at last.',
+      'The safe swings open — the door key, at last.',
       'OBJECTIVE · Unlock the door padlock (Lock 3)');
   } else if (name === 'escape') {
     set({ dials: [...DIAL_CODE], drawerOpen: true, hasCrank: true, hasNote: true, clockWound: true, keypad: '0425', safeOpen: true, hasKey: true, doorOpen: true, escapedAt: performance.now() },
@@ -26,10 +27,10 @@ export function applyShot(state, name) {
       'Sunrise over the rooftops. You are out — first post can wait.',
       'ESCAPED · all three locks open');
     state.startedAt = state.escapedAt - 754000;
-  } else { // cover: mid-game, every lock and the inventory on show
-    set({ dials: [...DIAL_CODE], drawerOpen: true, hasCrank: true, hasNote: true, clockWound: true, keypad: '04', selected: 'crank' },
-      { drawer: 1, clock: 1 },
-      'Postmarks 3 · 1 · 7 opened the drawer. The clock says 4:25 — now the safe.',
-      'OBJECTIVE · Crack the keypad safe (Lock 2)');
+  } else { // cover: opening frame, moonlit room, nothing solved, no spoilers
+    set({ dials: [0, 0, 0], keypad: '' },
+      {},
+      'Locked in after the last post. Three locks between you and sunrise.',
+      'OBJECTIVE · Escape before sunrise');
   }
 }

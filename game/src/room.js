@@ -78,7 +78,7 @@ function drawWindow(c, t, escaped) {
   // moonlight beam across the letters toward the safe
   if (!escaped) {
     const beam = c.createLinearGradient(x + w, y + 60, 980, 560);
-    beam.addColorStop(0, 'rgba(246,234,210,.20)'); beam.addColorStop(1, 'rgba(246,234,210,0)');
+    beam.addColorStop(0, 'rgba(246,234,210,.34)'); beam.addColorStop(1, 'rgba(246,234,210,0)');
     c.fillStyle = beam;
     c.beginPath(); c.moveTo(x + w - 30, y + 40); c.lineTo(990, 520); c.lineTo(900, 600); c.lineTo(x + w - 60, y + 210); c.closePath(); c.fill();
   }
@@ -273,7 +273,7 @@ function drawCounter(c, state, t) {
   const lx = x + 52, ly = y + 12;
   const flicker = 0.9 + 0.1 * Math.sin(t * 0.02) * Math.sin(t * 0.007);
   const glow = c.createRadialGradient(lx, ly - 58, 6, lx, ly - 58, 150 * flicker);
-  glow.addColorStop(0, 'rgba(255,196,96,.5)'); glow.addColorStop(1, 'rgba(255,196,96,0)');
+  glow.addColorStop(0, 'rgba(255,196,96,.72)'); glow.addColorStop(1, 'rgba(255,196,96,0)');
   c.fillStyle = glow; c.fillRect(lx - 160, ly - 220, 320, 320);
   c.strokeStyle = BRASS_D; c.lineWidth = 6; c.lineCap = 'round';
   c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx, ly - 44); c.stroke();
